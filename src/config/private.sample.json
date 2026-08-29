@@ -1,7 +1,7 @@
 {
   "preset": "self",
   "label": "自用 · FRP 转发(云端)",
-  "remoteUrl": "https://https://your-frp-radio.example:PORT",
+  "remoteUrl": "https://your-frp-radio.example:PORT",
   "username": "BA4IHB",
   "password": "",
   "token": "",

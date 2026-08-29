@@ -9,7 +9,7 @@
 ## 功能
 
 ### 连接
-- 粘贴远程电台面板地址（RSP 链接），如 `https://https://YOUR-FRP-REMOTE.example:PORT`（FRP 转发）或 `http://192.168.0.100:8073`（局域网）。
+- 粘贴远程电台面板地址（RSP 链接），如 `https://your-radio.example:PORT`（FRP 转发）或 `http://your-radio.example:PORT`（局域网）。
 - 登录：**账号 + 密码**，或 **访问令牌（Token）**。提供连接预设（自用·FRP 转发 / 局域网·系统设置给出）。
 - 凭证**只在运行时由界面输入**，不写盘、不写库、不上传。
 
@@ -118,7 +118,7 @@ node build.js
 
 ## 协议说明（与 TX-5DR / OpenWebRX+ 实测确认）
 
-对接面板遵循 **OpenWebRX+（luarvique/openwebrx）** 公开协议，经真实面板（https://YOUR-FRP-REMOTE.example:PORT）实测确认：
+对接面板遵循 **OpenWebRX+（luarvique/openwebrx）** 公开协议，经真实面板（your-frp-radio.example:PORT）实测确认：
 
 - **消息格式**：`{ type, timestamp, data, id? }`（**不是** `{ type, params }`）。发/收均用此结构。
 - **WS 鉴权 + 握手时序**（必须按序）：

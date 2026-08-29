@@ -62,7 +62,7 @@ const BUILDS = [
     config: {
       preset: 'self',
       label: '自用 · FRP 转发(云端)',
-      remoteUrl: 'https://https://YOUR-FRP-REMOTE.example:PORT',
+      remoteUrl: 'https://YOUR-FRP-REMOTE.example:PORT',
       username: 'BA4IHB',
       password: '',       // 密码留空, 运行时由用户输入(绝不硬编码进包)
       token: '',
@@ -76,7 +76,7 @@ const BUILDS = [
     config: {
       preset: 'lan',
       label: '局域网 · TX5DR 系统设置给出',
-      remoteUrl: 'http://192.168.0.100:8073',
+      remoteUrl: 'http://192.168.0.100:PORT',
       username: 'MYCALL',
       password: '',
       token: '',
