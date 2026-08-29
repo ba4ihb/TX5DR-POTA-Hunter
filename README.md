@@ -2,7 +2,6 @@
 
 面向 **OpenWebRX+ 远程电台（TX-5DR 面板）** 的 **POTA 追台桌面工具**。本地运行、零遥测、无后端。连接你的远程电台面板，从 **pota.app 实时 spot** 中筛选当前频率与其它频率的 POTA 目标，自动追台、切换频率（QSY）并呼叫；检测到通联完成后自动标记已通联。
 
-> ⚠️ 本项目为 **独立项目**，与其它任何博客/网站项目无关联，互不依赖、互不污染。
 
 ---
 
@@ -10,7 +9,7 @@
 
 ### 连接
 - 粘贴远程电台面板地址（RSP 链接），如 `https://your-radio.example:PORT`（FRP 转发）或 `http://your-radio.example:PORT`（局域网）。
-- 登录：**账号 + 密码**，或 **访问令牌（Token）**。提供连接预设（自用·FRP 转发 / 局域网·系统设置给出）。
+- 登录：**账号 + 密码**，或 **访问令牌（Token）**。提供连接预设（局域网 / FRP 转发地址）。
 - 凭证**只在运行时由界面输入**，不写盘、不写库、不上传。
 
 ### POTA Spot（pota.app 实时）
@@ -48,8 +47,8 @@ POTA/
 │   ├── config.js               # 连接预设加载器
 │   ├── config/
 │   │   ├── default.json        # 开源默认（局域网地址，可提交仓库）
-│   │   ├── private.sample.json # 自用示例（FRP 地址，占位）
-│   │   └── private.json        # 自用真实地址（.gitignore 排除，绝不提交）
+│   │   ├── private.sample.json # FRP 示例（占位，可删除）
+│   │   └── private.json        # 真实自设地址（.gitignore 排除，绝不提交）
 │   ├── core/
 │   │   ├── tx5dr-client.js     # 与 TX-5DR 通信：登录(JWT) / WS 鉴权握手 / 解码流 / REST 切频 / 追台队列 / 呼叫
 │   │   ├── decode-parser.js    # WSJT 解码解析：呼号提取 / POTA / CQ 识别 / QRZ 报告
@@ -83,28 +82,34 @@ npm start            # 需要 node >= 22；Electron 二进制由 npmmirror 镜�
 
 > 中国大陆环境：npm registry 请使用镜像 `--registry=https://registry.npmmirror.com`，Electron 二进制走 `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/`。
 
-## 绿色版打包（免安装，双击即用）
+## 版本与下载（Windows 绿色版）
+
+> 绝大多数用户**无需自己打包**，直接下载打包好的绿色版即可：
+
+**前往本仓库的 [Releases](https://github.com/ba4ihb/tx5dr-pota-hunter/releases) 页面，下载最新版的 `POTA追台助手-开源版.zip`，解压后双击 `POTA追台助手-开源版.exe` 即可运行（免安装、免 Node、免依赖）。**
+
+> Windows 可能提示"未知发布者"，属 Electron 默认签名现象，点"仍要运行"即可。首次运行建议先用官网杀毒软件扫描。
+
+## 从源码打包（开发者）
 
 ```bash
-node build.js
+cd POTA
+npm install
+npm start          # 开发运行，需要 Node >= 22
+node build.js      # 打包绿色版到 release/
 ```
-
-生成 2 份到 `release/`：
-
-| 目录 | 可执行文件 | 内置默认地址 | 呼号 |
-|---|---|---|---|
-| `POTA-Self` | `POTA追台助手-自用版.exe` | FRP 转发（云端） | BA4IHB |
-| `POTA-Open` | `POTA追台助手-开源版.exe` | 局域网地址 | MYCALL（占位） |
 
 绿色版组成：`resources/app/` 下放应用（package.json + src + node_modules/ws + 配置），Electron 启动时优先加载 `resources/app/`。打包脚本对 Windows 做了健壮的目录删除（重试 + 去只读属性 + cmd rmdir 兜底 + 多次尝试，应对 EPERM / 文件被占用）。
 
-- 自用版 `private.json` 存放真实 FRP 地址（被 `.gitignore` 排除，决不提交）。
-- 开源版默认地址为局域网占位，呼号 `MYCALL`，密码留空运行时填。
+| 产物 | 可执行文件 | 内置默认地址 | 呼号 |
+|---|---|---|---|
+| `POTA-Open`（绿色版） | `POTA追台助手-开源版.exe` | 局域网地址 | MYCALL（占位，运行时填） |
+
+开源版默认地址为局域网占位，呼号 `MYCALL`，密码留空运行时填。`src/config/private.json`（若存在）存放你的真实自设地址，被 `.gitignore` 排除，绝不提交。
 
 > 分发方式：整目录拷贝（绿色文件夹，免安装）。**务必先关闭正在运行的旧应用再打开新包**——残留进程会锁住目录并显示旧界面。
 
 ---
-
 ## 配置与隐私（开源注意）
 
 - **凭证**：账号/密码/令牌仅在运行时由界面输入，**不写盘、不写库、不上传**。

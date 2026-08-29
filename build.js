@@ -3,7 +3,7 @@
  * build.js — 绿色版(Electron 免安装)打包脚本。
  *
  * 生成 2 份独立可运行的 Windows 版本到 release/：
- *   - POTA-Self  自用版: 内置 FRP 转发地址 + BA4IHB 账号(密码留空, 运行时填)
+ *   - POTA-Open  开源版: 内置局域网地址, 呼号占位, 可外发
  *   - POTA-Open  开源版: 内置局域网地址, 呼号占位, 可外发
  *
  * 绿色版组成: resources/app/ 下放应用(package.json + src + node_modules/ws + 配置),
@@ -55,20 +55,6 @@ function attemptRm(dir, tries = 4) {
 
 // 一份构建的目标定义
 const BUILDS = [
-  {
-    name: 'POTA-Self',
-    exeName: 'POTA追台助手-自用版.exe',
-    label: '自用版 · FRP 转发(云端)',
-    config: {
-      preset: 'self',
-      label: '自用 · FRP 转发(云端)',
-      remoteUrl: 'https://YOUR-FRP-REMOTE.example:PORT',
-      username: 'BA4IHB',
-      password: '',       // 密码留空, 运行时由用户输入(绝不硬编码进包)
-      token: '',
-      myCall: 'BA4IHB',
-    },
-  },
   {
     name: 'POTA-Open',
     exeName: 'POTA追台助手-开源版.exe',
