@@ -46,9 +46,7 @@ POTA/
 │   ├── preload.js              # 安全 IPC 桥（contextIsolation，不开放 Node）
 │   ├── config.js               # 连接预设加载器
 │   ├── config/
-│   │   ├── default.json        # 开源默认（局域网地址，可提交仓库）
-│   │   ├── private.sample.json # FRP 示例（占位，可删除）
-│   │   └── private.json        # 真实自设地址（.gitignore 排除，绝不提交）
+│   │   └── default.json        # 默认配置（局域网地址占位，可提交仓库）
 │   ├── core/
 │   │   ├── tx5dr-client.js     # 与 TX-5DR 通信：登录(JWT) / WS 鉴权握手 / 解码流 / REST 切频 / 追台队列 / 呼叫
 │   │   ├── decode-parser.js    # WSJT 解码解析：呼号提取 / POTA / CQ 识别 / QRZ 报告
@@ -105,7 +103,7 @@ node build.js      # 打包绿色版到 release/
 |---|---|---|---|
 | `POTA-Open`（绿色版） | `POTA追台助手-开源版.exe` | 局域网地址 | MYCALL（占位，运行时填） |
 
-开源版默认地址为局域网占位，呼号 `MYCALL`，密码留空运行时填。`src/config/private.json`（若存在）存放你的真实自设地址，被 `.gitignore` 排除，绝不提交。
+开源版默认地址为局域网占位，呼号 `MYCALL`，密码留空运行时填。所有凭证/站点地址均由用户在界面输入，不写盘、不提交。
 
 > 分发方式：整目录拷贝（绿色文件夹，免安装）。**务必先关闭正在运行的旧应用再打开新包**——残留进程会锁住目录并显示旧界面。
 
