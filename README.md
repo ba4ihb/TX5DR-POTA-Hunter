@@ -89,7 +89,7 @@ npm start            # 需要 node >= 22；Electron 二进制由 npmmirror 镜�
 
 > 绝大多数用户**无需自己打包**，直接下载打包好的绿色版即可：
 
-**前往本仓库的 [Releases](https://github.com/ba4ihb/Tx5dr-pota-hunter/releases) 页面，下载最新版的 `POTA追台助手-开源版.zip`，解压后双击 `POTA追台助手-开源版.exe` 即可运行（免安装、免 Node、免依赖）。**
+**前往本仓库的 [Releases](https://github.com/ba4ihb/TX5DR-POTA-Hunter/releases) 页面，下载最新版的 `POTA追台助手-开源版.zip`，解压后双击 `POTA追台助手-开源版.exe` 即可运行（免安装、免 Node、免依赖）。**
 
 > Windows 可能提示"未知发布者"，属 Electron 默认签名现象，点"仍要运行"即可。首次运行建议先用官网杀毒软件扫描。
 
