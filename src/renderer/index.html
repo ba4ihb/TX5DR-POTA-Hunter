@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';" />
+  <title>TX-5DR POTA 追台助手</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+<div id="app">
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot live" id="connDot"></span>
+      <h1>TX-5DR · POTA 追台助手</h1>
+    </div>
+    <div class="top-actions">
+      <span class="status-chip" id="rfStatus">频率 --</span>
+      <span class="status-chip" id="engineChip">就绪</span>
+      <span class="status-chip" id="spotChip">POTA --</span>
+      <button id="btnPoll" class="btn ghost">刷新 Spot</button>
+    </div>
+  </header>
+
+  <!-- 连接区（登录面板） -->
+  <section class="conn-panel" id="connPanel">
+    <div class="conn-grid">
+      <div class="field"><label>连接预设</label>
+        <select id="presetSel"><option value="">— 手动 —</option></select></div>
+      <div class="field"><label>连接地址 (RSP 链接)</label>
+        <input id="baseUrl" type="text" placeholder="http://192.168.0.100:8073 或 https://your-radio.example:PORT" value="" /></div>
+      <div class="field"><label>登录方式</label>
+        <select id="authMode">
+          <option value="password">账号 + 密码</option>
+          <option value="token">令牌 (Token)</option>
+        </select></div>
+      <div class="field" id="userField"><label>账号</label><input id="username" type="text" placeholder="MYCALL" value="" /></div>
+      <div class="field" id="passField"><label>密码</label><input id="password" type="password" placeholder="••••••" /></div>
+      <div class="field hidden" id="tokenField"><label>令牌</label><input id="token" type="password" placeholder="粘贴访问令牌" /></div>
+      <div class="conn-actions">
+        <button id="btnLogin" class="btn primary">登录并连接</button>
+        <button id="btnDisconnect" class="btn ghost hidden">断开</button>
+      </div>
+    </div>
+    <div class="conn-actions2">
+      <button id="btnTest" class="btn" title="连接后测试是否可用">测试连接</button>
+      <div class="field"><label>选择呼号</label>
+        <select id="operatorSel"><option value="">— 未获取 —</option></select></div>
+      <button id="btnListen" class="btn primary" disabled>开始监听</button>
+      <button id="btnStopListen" class="btn ghost" disabled>停止监听</button>
+      <span class="listen-status" id="listenStatus"></span>
+    </div>
+    <p class="conn-hint">局域网连接(系统设置 IP) 用 <b>http://IP:端口</b>；FRP 转发(云端) 用 <b>https://域名:端口</b>。点「测试连接」→ 选呼号 →「开始监听」。凭证仅在运行时本地使用，不写盘 / 不写库 / 不上传。</p>
+    <p class="conn-error hidden" id="connError"></p>
+    <div class="conn-collapsedbar" id="connCollapsedBar">
+      <span class="dot live on" id="connBarDot"></span>
+      <span id="connBarText">已连接</span>
+      <span class="listen-status" id="listenStatusBar"></span>
+      <button class="btn mini ghost" id="btnExpandConn">展开连接</button>
+    </div>
+  </section>
+
+  <!-- 告警条 -->
+  <div id="radioWarn" class="radio-warn hidden"></div>
+  <div id="alertBar" class="alert-bar"></div>
+
+  <!-- 自动通联状态条（当前频率 + 状态） -->
+  <div class="auto-bar">
+    <div class="auto-item"><span class="lbl">当前频率</span><span class="val" id="freqNow">-- </span></div>
+    <div class="auto-item"><span class="lbl">模式</span><span class="val" id="modeInfo">—</span></div>
+    <div class="auto-item"><span class="lbl">状态</span><span class="val" id="autoState">待机</span></div>
+    <div class="auto-item"><span class="lbl">已通联</span><span class="val" id="doneCount">0</span></div>
+    <button class="btn mini" id="btnMyBand">只显示我的波段</button>
+    <button class="btn mini" id="btnClearArmed">清除勾选</button>
+    <button class="btn mini " id="btnAutoCall" title="开启后，解到当前频率的 POTA 台会自动呼叫（会真实发射！请谨慎）">自动呼叫：<span id="autoCallState">关</span></button>
+  </div>
+
+  <!-- 主体：spot 为中心（当前频率 + 其他频率） -->
+  <main class="spot-wrap">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>POTA Spot（pota.app）</h2>
+        <span class="pill" id="spotCount">0 条</span>
+        <span class="pill" id="myBandHint">—</span>
+      </div>
+<div class="spot-filter">
+  <span class="filter-lbl">筛选（当前+其他频率）</span>
+  <select id="otherBandSel" class="filter-sel"><option value="">全部波段</option></select>
+  <select id="otherModeSel" class="filter-sel"><option value="">全部模式</option></select>
+  <select id="otherCountrySel" class="filter-sel"><option value="">全部国家</option></select>
+  <input id="otherCallFilter" class="filter-sel" type="text" placeholder="呼号过滤" style="max-width:120px" />
+  <button class="btn mini ghost" id="otherClearFilter">重置</button>
+</div>
+      <div class="group-head"><span class="grp-tag">当前频率</span><span class="grp-note" id="nowGroupNote"></span></div>
+      <div id="nowFreqList" class="spot-list">
+        <div class="empty">拉取中…</div>
+      </div>
+      <div class="group-head"><span class="grp-tag other">其他频率</span><span class="grp-note" id="otherGroupNote"></span></div>
+            <div id="otherFreqList" class="spot-list">
+        <div class="empty">—</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>TX-5DR POTA 追台助手 · 本地运行，无遥测</span>
+    <span class="foot-right" id="footInfo">—</span>
+  </footer>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>

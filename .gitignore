@@ -1,0 +1,36 @@
+# 依赖
+node_modules/
+
+# 运行时数据 / 日志 / 缓存
+data/
+*.log
+.DS_Store
+*.local
+
+# 任何可能落盘的凭证/密钥 —— 绝不入库
+*.p12
+*.pfx
+*.key
+*.pem
+.env
+.env.local
+credentials.json
+
+# 自用连接配置(含 FRP 转发地址/账号) —— 私有，绝不提交
+src/config/private.json
+
+# 构建产物
+dist/
+out/
+build/
+
+# 验证截图
+test/ui-shots/
+
+# 探测 TX-5DR 协议时的临时 bundle（不提交）
+_proto/
+
+# 绿色版打包产物（含 exe，不提交）
+release/
+
+# 测试截图（含台站画面）

@@ -1,0 +1,192 @@
+:root {
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --line: #e6e8ec;
+  --text: #1c2732;
+  --muted: #66707c;
+  --brand: #2f6fed;
+  --brand-soft: #e9f0ff;
+  --ok: #1f9d55;
+  --warn: #c8871a;
+  --danger: #d64545;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(20, 30, 40, 0.06);
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%;
+  background: var(--bg); color: var(--text);
+  font: 14px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+}
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+/* 顶栏 */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand h1 { font-size: 16px; margin: 0; font-weight: 600; }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.dot.live { background: #c3c9d0; }
+.dot.live.on { background: var(--ok); box-shadow: 0 0 0 3px rgba(31,157,85,.18); }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.status-chip {
+  font-size: 12px; background: var(--brand-soft); color: var(--brand);
+  padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+}
+
+/* 按钮 */
+.btn {
+  border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+}
+.btn:hover { border-color: var(--brand); }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn.ghost { background: transparent; }
+.btn.mini { padding: 4px 10px; font-size: 12px; }
+.btn.danger { color: var(--danger); border-color: var(--danger); }
+
+/* 连接面板 */
+.conn-panel { background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 16px; }
+.conn-grid { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 12px; color: var(--muted); }
+.field input, .field select {
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-size: 13px; min-width: 170px;
+}
+.field input:focus { outline: none; border-color: var(--brand); }
+.conn-actions { display: flex; gap: 8px; }
+.conn-actions2 {
+  display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap;
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
+}
+.conn-actions2 .field { min-width: 180px; }
+.conn-actions2 .field input, .conn-actions2 .field select { min-width: 180px; }
+.listen-status { font-size: 12px; color: var(--muted); align-self: center; }
+.listen-status.on { color: var(--ok); font-weight: 600; }
+.conn-hint { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+.conn-error { color: var(--danger); font-size: 12px; margin: 8px 0 0; }
+.hidden { display: none !important; }
+
+/* 连接面板折叠：连上后收起，只留一条状态条，减少视觉杂乱 */
+.conn-panel.collapsed { padding: 8px 16px; }
+.conn-panel.collapsed .conn-grid,
+.conn-panel.collapsed .conn-actions2,
+.conn-panel.collapsed .conn-hint { display: none; }
+.conn-panel.collapsed .conn-collapsedbar { display: flex; }
+.conn-collapsedbar { display: none; align-items: center; gap: 8px; font-size: 13px; }
+.conn-collapsedbar .ok { color: var(--ok); font-weight: 600; }
+.conn-collapsedbar button { margin-left: auto; }
+
+/* 告警条 */
+.alert-bar { padding: 0 16px; min-height: 0; }
+.alert-item {
+  margin: 6px 0; padding: 8px 12px; border-radius: 8px; font-size: 13px;
+  border: 1px solid var(--line); background: var(--panel);
+}
+.alert-item.warn { border-color: #f0d9a8; background: #fff7e8; color: #8a5a10; }
+.alert-item.danger { border-color: #f0b0b0; background: #fff0f0; color: #8f1f1f; }
+.alert-item.ok { border-color: #b9e2c6; background: #f0faf2; color: #166f3a; }
+
+/* 自动通联状态条 */
+.auto-bar {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+}
+.auto-item { display: flex; align-items: baseline; gap: 6px; }
+.auto-item .lbl { font-size: 11px; color: var(--muted); }
+.auto-item .val { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 自动呼叫开关：关闭=中性，开启=警示红 */
+#btnAutoCall { border: 1px solid var(--line); }
+#btnAutoCall.on { border-color: #e11d48; background: #fee2e2; color: #9f1239; font-weight: 700; }
+
+/* 主体 spot 区（单栏） */
+.spot-wrap { flex: 1; overflow: auto; padding: 14px 16px; }
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
+}
+.panel-head {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line);
+}
+.panel-head h2 { font-size: 14px; margin: 0; flex: 1; font-weight: 600; }
+.pill {
+  font-size: 11px; background: var(--brand-soft); color: var(--brand);
+  padding: 3px 9px; border-radius: 14px;
+}
+
+/* 分组头 */
+.group-head {
+  display: flex; align-items: center; gap: 10px; padding: 8px 14px 4px;
+}
+.grp-tag {
+  font-size: 12px; color: var(--ok); font-weight: 700; padding: 2px 8px;
+  border-radius: 8px; background: #eef8f1;
+}
+.grp-tag.other { color: var(--brand); background: var(--brand-soft); }
+.grp-note { font-size: 11px; color: var(--muted); }
+
+/* 其他频率筛选工具栏 */
+.other-filter {
+  display: flex; align-items: center; gap: 8px; padding: 6px 14px;
+  border-bottom: 1px dashed var(--line); background: #fafbfc;
+}
+.other-filter .filter-lbl { font-size: 11px; color: var(--muted); }
+.other-filter .filter-sel {
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px;
+  font-size: 12px; background: var(--panel); color: var(--text); min-width: 96px;
+}
+.other-filter .filter-sel:focus { outline: none; border-color: var(--brand); }
+.other-filter .btn.mini.ghost { border: 1px solid var(--line); color: var(--muted); }
+
+/* spot 列表 */
+.spot-list { flex: 1; }
+.spot-row {
+  display: grid; grid-template-columns: 34px 1fr 78px 56px 70px; gap: 6px;
+  padding: 7px 14px; font-size: 12.5px; border-bottom: 1px dashed #f0f1f3; align-items: center;
+}
+.spot-row:hover { background: #fafbfc; }
+.spot-row.armed { background: #f0f5ff; }
+.spot-row.done { opacity: .75; }
+.spot-row.nowfreq { border-left: 3px solid var(--ok); }
+.spot-row .checkbox {
+  width: 18px; height: 18px; border: 2px solid var(--line); border-radius: 4px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #fff;
+}
+.spot-row.armed .checkbox { background: var(--brand); border-color: var(--brand); }
+.spot-row.armed .checkbox::after { content: "✓"; }
+/* 完成态：圆圈标记(不再显示方格) */
+.spot-row .dot-done {
+  width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--ok); font-size: 16px; cursor: default;
+}
+.spot-row .done-badge {
+  font-size: 10px; background: var(--ok); color: #fff; padding: 1px 8px; border-radius: 10px;
+}
+.spot-row .call { font-weight: 700; }
+.spot-row .park { color: var(--muted); font-size: 11px; }
+.spot-row .freq { font-variant-numeric: tabular-nums; }
+.spot-row .mode { font-size: 11px; color: var(--muted); }
+.spot-row .track { text-align: center; }
+.spot-row .track .armed-tag {
+  font-size: 10px; background: var(--brand); color: #fff; padding: 1px 7px; border-radius: 10px;
+}
+.empty { padding: 24px 16px; text-align: center; color: var(--muted); font-size: 13px; }
+
+/* 底部 */
+.foot {
+  display: flex; justify-content: space-between; padding: 8px 16px;
+  font-size: 11px; color: var(--muted); border-top: 1px solid var(--line);
+}
+
+/* 全局筛选栏(当前+其他频率共用) */
+.spot-filter { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px dashed var(--line); margin-bottom: 6px; }
+.spot-filter .filter-lbl { font-size: 11px; color: var(--muted); }
+.spot-filter .filter-sel { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 12px; }
+.spot-filter .filter-sel:focus { outline: none; border-color: var(--brand); }
+.spot-filter .btn.mini.ghost { border: 1px solid var(--line); color: var(--muted); }
+
+/* 电台未连接醒目警告 */
+.radio-warn{ background:#7f1d1d;color:#ffe4e6;padding:10px 14px;border-radius:8px;margin:8px 0;font-size:13px;font-weight:600;border:1px solid #b91c1c;}

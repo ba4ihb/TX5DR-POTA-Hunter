@@ -1,0 +1,18 @@
+{
+  "name": "tx5dr-pota-hunter",
+  "version": "0.1.0",
+  "description": "TX-5DR (OpenWebRX+) POTA 追台助手 — 解码监听 + POTA spot 联动 + 追台切换",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "author": "BA4IHB",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^44.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.21.3"
+  }
+}

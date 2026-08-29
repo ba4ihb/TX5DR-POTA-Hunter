@@ -1,0 +1,9 @@
+{
+  "preset": "lan",
+  "label": "局域网 · TX5DR 系统设置给出",
+  "remoteUrl": "http://192.168.0.100:8073",
+  "username": "MYCALL",
+  "password": "",
+  "token": "",
+  "myCall": "MYCALL"
+}
